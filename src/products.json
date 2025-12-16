@@ -31,5 +31,16 @@
     "stock": 10,
     "category": "solares",
     "thumbnail": "https://res.cloudinary.com/duonotjwi/image/upload/v1754769505/protectorsolar_brn0c1.jpg"
+  },
+  {
+    "id": "4ffd9edb-65a7-4d49-9811-8bd33c8c57d9",
+    "title": "Electroporador facial",
+    "description": "Mesoterapia Fototerapia Radiofrecuencia",
+    "code": "ep123",
+    "price": "75000",
+    "status": true,
+    "stock": "5",
+    "category": "skincare",
+    "thumbnail": "https://res.cloudinary.com/duonotjwi/image/upload/v1754769504/eletroporador_iaxgju.jpg"
   }
 ]

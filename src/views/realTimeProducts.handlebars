@@ -1,0 +1,42 @@
+<div class="realtime">
+  <h1 class="realtime-title">Productos en tiempo real</h1>
+  <div class="realtime-layout">
+    <div class="realtime-form-content">
+      <form id="formNewProduct" class="realtime-form">
+        <input type="text" name="title" placeholder="Título" required />
+        <input
+          type="text"
+          name="description"
+          placeholder="Descripcion"
+          required
+        />
+        <input type="text" name="code" placeholder="Codigo" required />
+        <input type="number" name="price" placeholder="Precio" required />
+        <input type="number" name="stock" placeholder="Stock" required />
+        <input type="text" name="category" placeholder="Categoria" required />
+        <input
+          type="text"
+          name="thumbnail"
+          placeholder="URL de la imagen"
+          required
+        />
+        <button type="submit">Agregar producto</button>
+      </form>
+    </div>
+
+    <div class="realtime-list-content">
+      <h2 class="realtime-subtitle"> Lista de productos </h2>
+      <ul id="productsList" class="realtime-list">
+        {{#each products}}
+          <li class="realtime-item">
+            <span class="realtime-item-title">{{this.title}}</span>
+            <span class="realtime-item-price">${{this.price}}</span>
+          </li>
+        {{/each}}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/index.js"></script>
