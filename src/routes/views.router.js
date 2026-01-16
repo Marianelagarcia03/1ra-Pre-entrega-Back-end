@@ -1,22 +1,86 @@
 import express from "express";
-import ProductManager from "../productManager.js";
+import Product from "../models/product.model.js";
+import Cart from "../models/cart.model.js";
 
 const viewsRouter = express.Router();
-const productManager = new ProductManager("./src/products.json");
 
-//Endpoints handlebars
-viewsRouter.get("/", async (req, res) => {
-  try {
-    const products = await productManager.getProducts();
-    res.render("home", { products });
-  } catch (error) {}
+viewsRouter.get("/", (req, res) => {
+  res.redirect("/products");
 });
 
-viewsRouter.get("/realtimeproducts", async (req, res) => {
+viewsRouter.get("/products", async (req, res) => {
   try {
-    res.render("realTimeProducts");
+    const { limit = 5, page = 1 } = req.query;
+
+    const productsData = await Product.paginate(
+      {},
+      { limit, page, lean: true }
+    );
+
+    const links = [];
+
+    for (let i = 1; i <= productsData.totalPages; i++) {
+      links.push({
+        text: i,
+        link: `/products?page=${i}&limit=${limit}`
+      });
+    }
+
+    res.render("home", {
+      products: productsData.docs,
+      links
+    });
   } catch (error) {
-    res.status(500).send({ message: error.message });
+    console.error(error);
+    res.status(500).render("error", {
+      message: "Error al cargar los productos"
+    });
+  }
+});
+
+viewsRouter.get("/products/:pid", async (req, res) => {
+  try {
+    const { pid } = req.params;
+
+    const product = await Product.findById(pid).lean();
+
+    if (!product) {
+      return res.status(404).render("error", {
+        message: "Producto no encontrado"
+      });
+    }
+
+    res.render("productDetail", { product });
+  } catch (error) {
+    console.error(error);
+    res.status(500).render("error", {
+      message: "Error al cargar el producto"
+    });
+  }
+});
+
+viewsRouter.get("/carts/:cid", async (req, res) => {
+  try {
+    const { cid } = req.params;
+
+    const cart = await Cart.findById(cid)
+      .populate("products.product")
+      .lean();
+
+    if (!cart) {
+      return res.status(404).render("error", {
+        message: "Carrito no encontrado"
+      });
+    }
+
+    res.render("cart", {
+      products: cart.products
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).render("error", {
+      message: "Error al cargar el carrito"
+    });
   }
 });
 

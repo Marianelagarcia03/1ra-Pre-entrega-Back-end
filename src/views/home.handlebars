@@ -1,21 +1,37 @@
-<section class="home">
-  <div class="home-header">
-    <h1>Glow and Beauty</h1>
-    <h2>Lista de productos</h2>
+<div class="products-container">
+  <h1 class="products-title">Listado de productos</h1>
+
+  <div class="products-grid">
+    {{#each products}}
+      <div class="product-card">
+        <img
+          src="{{this.thumbnail}}"
+          alt="{{this.title}}"
+          class="product-image"
+        />
+
+        <h3>{{this.title}}</h3>
+        <p class="price">$ {{this.price}}</p>
+        <p class="category">{{this.category}}</p>
+
+        <a href="/products/{{this._id}}" class="detail-link">
+          Ver detalle
+        </a>
+
+        <button disabled>Agregar al carrito</button>
+      </div>
+    {{/each}}
   </div>
-  <div class="home-content">
-    <ul class="product-list">
-      {{#each products}}
-        <li class="product-item">
-          <strong class="product-title">{{this.title}}</strong>
-          <span class="product-price">${{this.price}}</span>
-          <br />
-          <div class="product-img">
-            <img src="{{this.thumbnail}}" width="100" />
-          </div>
-        </li>
-      {{/each}}
-    </ul>
+
+
+  <div class="paginate-links">
+    {{#each links}}
+      <a
+        href="{{this.link}}"
+        class="page-link {{#if this.active}}active{{/if}}"
+      >
+        {{this.text}}
+      </a>
+    {{/each}}
   </div>
-  <a href="/realtimeproducts" class="button">Ver productos en tiempo real</a>
-</section>
+</div>

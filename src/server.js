@@ -1,14 +1,15 @@
 import express from "express";
-import ProductManager from "./productManager.js";
 import { engine } from "express-handlebars";
 import viewsRouter from "./routes/views.router.js";
 import productsRouter from "./routes/products.router.js";
 import cartsRouter from "./routes/carts.router.js";
 import { Server } from "socket.io";
+import connectMongoDB from "./config/db.js";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const server = express();
-const productManager = new ProductManager("./src/products.json");
-
 server.use(express.json());
 server.use(express.static("public"));
 
@@ -20,8 +21,11 @@ server.use("/", viewsRouter);
 server.use("/api/products", productsRouter);
 server.use("/api/carts", cartsRouter);
 
+connectMongoDB();
+
 const httpServer = server.listen(8080, () => {
   console.log("Servidor iniciado en puerto 8080");
+  const PORT = process.env.PORT || 8080
 });
 
 const io = new Server(httpServer);
@@ -44,5 +48,4 @@ io.on("connection", async (socket) => {
     io.emit("products", updatedProducts);
   });
 });
-
 export { io };
